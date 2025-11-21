@@ -1,0 +1,82 @@
+{
+    "name": "My workflow",
+    "nodes": [
+        {
+            "parameters": {},
+            "name": "Start",
+            "type": "n8n-nodes-base.start",
+            "typeVersion": 1,
+            "position": [
+                0,
+                -304
+            ],
+            "id": "ea348601-229e-46e9-b264-34e73d1f3ed4"
+        },
+        {
+            "parameters": {},
+            "name": "Cron",
+            "type": "n8n-nodes-base.cron",
+            "typeVersion": 1,
+            "position": [
+                0,
+                -160
+            ],
+            "id": "0bb3acbe-a189-442d-99c2-83295f6957bb"
+        },
+        {
+            "parameters": {
+                "url": "https://boards-api.greenhouse.io/v1/boards/apono/jobs?content=true",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                208,
+                -160
+            ],
+            "id": "4339a654-f8cf-49f0-aad5-66f2006d42e3",
+            "name": "Greenhouse API"
+        }
+    ],
+    "pinData": {},
+    "connections": {
+        "Cron": {
+            "main": [
+                [
+                    {
+                        "node": "Greenhouse API",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Greenhouse API": {
+            "main": [
+                []
+            ]
+        },
+        "Start": {
+            "main": [
+                [
+                    {
+                        "node": "Greenhouse API",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "versionId": "f0448598-c4ed-46da-98c7-e635414581f9",
+    "meta": {
+        "templateCredsSetupCompleted": true,
+        "instanceId": "e91b3f160cfe84a35d06b52b3c10a373147a634bea29254b08cb3cc332666476"
+    },
+    "id": "Qpb9Viom6jYsLhuX",
+    "tags": []
+}

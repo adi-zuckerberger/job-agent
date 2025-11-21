@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Editor folders
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+.env.*
+*.env
+
+# n8n backups (if exported)
+.n8n_backup/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.docs
+
+# OS / Misc
+Thumbs.db
